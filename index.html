@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>강원도 겨울 숙소 후보 ❄️</title>
+<style>
+:root{--bg1:#e6f2ff;--bg2:#ffffff;--card:#ffffff;--text:#1d2b4f;--sub:#5b6b8c;--line:#cfe3f7;--accent:#4a9be0;--warm:#ff8a4c;--chip:#eef6ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0f1a33;--bg2:#16264a;--card:#1a2b52;--text:#eaf2ff;--sub:#a9bbdd;--line:#2c4372;--accent:#6bb5f5;--warm:#ff9c66;--chip:#223863;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#0f1a33;--bg2:#16264a;--card:#1a2b52;--text:#eaf2ff;--sub:#a9bbdd;--line:#2c4372;--accent:#6bb5f5;--warm:#ff9c66;--chip:#223863;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--text);font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.5}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:20px 16px 48px}
+.hide{display:none!important}
+#intro{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+h1{font-size:28px;margin:0;line-height:1.3}
+.small{color:var(--sub);font-size:14px;margin:0}
+.btns{display:flex;gap:14px;margin-top:18px;align-items:center;justify-content:center;min-height:56px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:13px 28px;font-size:18px;font-weight:700}
+#yes{background:var(--accent);color:#fff;position:relative;z-index:15;transition:font-size .2s,padding .2s}
+#no{background:var(--chip);color:var(--text);border:1px solid var(--line)}
+#no.run{position:fixed;z-index:20;transition:left .18s,top .18s}
+#msg{min-height:26px;font-weight:600;color:var(--warm)}
+h2{font-size:22px;margin:6px 0 4px}
+.cards{display:grid;gap:12px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;cursor:pointer;box-shadow:0 4px 14px rgba(60,120,190,.12);width:100%;color:var(--text);font-weight:400;font-size:15px}
+.card .t{font-size:19px;font-weight:700;margin-bottom:6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.b{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px}
+.b.ev{background:var(--warm);color:#fff;border-color:var(--warm);font-weight:700}
+.line{font-size:14px;color:var(--sub);margin-top:4px}
+.more{color:var(--accent);font-size:13px;margin-top:8px;font-weight:600}
+#modal{position:fixed;inset:0;z-index:30;background:rgba(10,20,45,.55);display:flex;align-items:flex-end;justify-content:center;padding:env(safe-area-inset-top,0px) 0 0}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px))}
+.sheet h3{margin:0 0 6px;font-size:21px}
+.sheet ul{padding-left:20px;margin:10px 0}
+.sheet li{margin:5px 0}
+.sheet ol{margin:4px 0;padding-left:20px}
+.go{display:block;text-align:center;text-decoration:none;background:var(--accent);color:#fff;border-radius:14px;padding:13px;font-weight:700;margin-top:14px}
+.x{background:var(--chip);color:var(--text);margin-top:8px;width:100%;padding:11px;font-size:15px}
+.vote{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:26px}
+select{font:inherit;width:100%;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--text);margin:6px 0 14px}
+.lab{font-weight:700;margin:8px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:15px;font-weight:600}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+#send{background:var(--warm);color:#fff;width:100%;margin-top:16px}
+#warn{color:var(--warm);font-weight:600;min-height:22px;margin-top:8px}
+#result{white-space:pre-line;background:var(--chip);border-radius:12px;padding:14px;margin:12px 0;font-weight:600}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<main>
+  <section id="intro">
+    <h1>⛄ 우리 1월에 여행 갈거야? ❄️</h1>
+    <p class="small">고등학교 친구 6명 · 2027년 1월 · 눈 내리는 강원도 🏔️</p>
+    <div class="btns"><button id="yes">예</button><button id="no">아니오</button></div>
+    <div id="msg"></div>
+  </section>
+
+  <section id="list" class="hide">
+    <h2>❄️ 강원도 겨울 숙소 후보 5곳</h2>
+    <p class="small">카드 눌러서 자세히 확인 👇 (1인 금액은 6명 기준임)</p>
+    <div class="cards" id="cards"></div>
+
+    <div class="vote" id="vote">
+      <h2>🗳️ 그래서 어디 갈 거임? 투표 ㄱㄱ</h2>
+      <p class="small">투표 다 하고 결과 공유하세요.</p>
+      <div id="form">
+        <select id="who"><option value="">나는 누구? 👤</option></select>
+        <div class="lab">1순위</div><div class="chips" id="c1"></div>
+        <div class="lab">2순위</div><div class="chips" id="c2"></div>
+        <div id="warn"></div>
+        <button id="send">투표하기 🗳️</button>
+      </div>
+      <div id="done" class="hide">
+        <h2>투표 완료! 👏</h2>
+        <div id="result"></div>
+        <button id="copy" class="x">단톡방에 복사 📋</button>
+        <button id="redo" class="x">다시 고르기</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="hide"><div class="sheet" id="sheet"></div></div>
+
+<script>
+const H=[
+{n:"1️⃣",name:"오유원",loc:"홍천",badges:["🏊 풀빌라","🎿 스키장 가까움"],say:"비발디파크, 오션월드 차로 3분 ⛷️🏊",sum:"💸 510,000원 · 1박 (1인 약 85,000원) · 🛏️ 침실3 · 🚿 욕실2 · 🍖 바베큐 가능",
+ det:["객실: Space W","침실 3개(침대 2, 이불세트 1), 욕실 2개","비발디파크·오션월드까지 차로 3분","🍖 바베큐 가능","📅 1/23~24 예약마감 😢 / 1/30~31 예약 가능 ✅"],link:"https://naver.me/F05dC7xo",short:"오유원 🎿"},
+{n:"2️⃣",name:"종점스테이",loc:"춘천",badges:["🏡 에어비앤비 감성"],say:"에어비앤비 감성 숙소 ☕",sum:"💸 427,000원 · 1박 (1인 약 71,200원) · 🛏️ 침실3 · 🚿 욕실2 · 🍖 바베큐 가능",
+ det:["침실 3개(침대 2, 이불세트 1), 욕실 2개","🍖 바베큐 가능"],link:"https://naver.me/56XWxney",short:"종점스테이 🏡"},
+{n:"3️⃣",name:"브루조아",loc:"춘천",badges:["⛺ 글램핑","🎁 EVENT"],ev:1,say:"글램핑 불멍 가능 🔥⛺",sum:"💸 332,200원 · 1박 (1인 약 55,400원) · 🏕️ 텐트 2개 · 🍖 바베큐 가능",
+ det:["텐트 2개, 텐트 하나당 침대 2개","엘리시안 강촌 스키장 차로 10분 🎿","🍖 바베큐 가능"],
+ event:["불멍 무료 제공 🔥","BBQ 그릴 무료 제공","BBQ 2인 세트 무료 🍖<br><small>(목살 250g, 숯불닭갈비 300g, 소시지, 새우 2, 가리비 2, 가래떡 1, 버섯, 고구마 또는 감자 1, 즉석밥 2 또는 육개장 2, 상추, 마늘, 쌈장, 소금, 김치, 쌈무, 반찬)</small>","숙소 이용 후 포토 리뷰 작성 시 강촌 관광레저 50% 할인 (카드 2만→1만 원, ATV 2만 5천→12,500원, 현금 기준, 이용 인원 모두 적용)"],link:"https://naver.me/FYrWOOHk",short:"브루조아 ⛺🎁"},
+{n:"4️⃣",name:"발리376",loc:"춘천",badges:["🏊 풀빌라","🎄 크리스마스 분위기"],say:"크리스마스 분위기 풀빌라 🎄✨",sum:"💸 449,000원~499,000원 · 1박 · 🍖 바베큐 가능",
+ det:["🅰️ 침실2(침대2), 욕실1: 449,000원 (1인 약 74,800원)","🅱️ 침실2(침대4), 욕실2: 499,000원 (1인 약 83,200원)","🍖 바베큐 가능"],link:"https://naver.me/FM9eLeBy",short:"발리376 🎄"},
+{n:"5️⃣",name:"서린 춘천",loc:"춘천",badges:["🏠 독채 펜션"],say:"독채 펜션 🏠",sum:"💸 219,000원~ · 1박 · 🍖 바베큐 가능",
+ det:["💸 219,000원 + 인원추가 4명 금액 문의 필요 (총 금액 나오면 1인 금액 넣을 예정임)","🍖 바베큐 가능"],link:"https://naver.me/xpjSzhgB",short:"서린 춘천 🏠"}
+];
+const NAMES=["박두호","박은수","유채연","이민웅","이유하","이준하"];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+/* 눈 내리는 효과 */
+const cv=$("snow"),cx=cv.getContext("2d");let fl=[],W,Hh;
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function size(){W=cv.width=innerWidth;Hh=cv.height=innerHeight}
+function mk(){return{x:Math.random()*W,y:-10,r:1.5+Math.random()*3,v:.6+Math.random()*1.4,d:Math.random()*6}}
+function snow(n){for(let i=0;i<n;i++){const f=mk();f.y=Math.random()*Hh;fl.push(f)}}
+function tick(){cx.clearRect(0,0,W,Hh);cx.fillStyle="rgba(255,255,255,.9)";cx.shadowColor="rgba(90,150,220,.6)";cx.shadowBlur=4;
+ fl.forEach(f=>{f.y+=f.v;f.x+=Math.sin(f.d+=.02)*.6;if(f.y>Hh){f.y=-10;f.x=Math.random()*W}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()});requestAnimationFrame(tick)}
+size();addEventListener("resize",size);if(!still){snow(50);tick()}
+
+/* 아니오 도망 */
+const no=$("no"),msg=$("msg"),yes=$("yes");let sc=1;
+const M=["어? 어디 가냐 👀","아니오는 선택 불가임 ㅋㅋ","잡을 수 있으면 잡아봐 ㅎ🏃","진짜 안 갈 거야? 🥺","포기하고 예 눌러 ㅗ"];let mi=0;
+function flee(e){if(e)e.preventDefault();no.classList.add("run");
+ const bw=no.offsetWidth,bh=no.offsetHeight;
+ no.style.left=Math.max(8,Math.random()*(innerWidth-bw-16))+"px";
+ no.style.top=Math.max(8,Math.random()*(innerHeight-bh-16))+"px";
+ sc=Math.min(sc+.3,3);yes.style.fontSize=(18*sc)+"px";yes.style.padding=(13*sc)+"px "+(28*sc)+"px";
+ msg.textContent=M[mi++%M.length]}
+["mouseover","pointerdown","touchstart","click","focus"].forEach(ev=>no.addEventListener(ev,flee,{passive:false}));
+$("yes").addEventListener("click",()=>{no.classList.add("hide");
+ msg.textContent="역시 갈 줄 알았어! 🎉 이제 숙소부터 골라봐 🏠";if(!still)snow(150);
+ setTimeout(()=>{$("intro").classList.add("hide");$("list").classList.remove("hide");scrollTo(0,0)},1700)});
+
+/* 카드 + 상세 */
+H.forEach((h,i)=>{const b=document.createElement("button");b.className="card";
+ b.innerHTML=`<div class="t">${h.n} ${h.name} in ${h.loc}</div><div class="badges">${h.badges.map(x=>`<span class="b${x.includes("EVENT")?" ev":""}">${x}</span>`).join("")}</div><div>${h.say}</div><div class="line">${h.sum}</div><div class="more">자세히 보기 👉</div>`;
+ b.onclick=()=>openM(h);$("cards").appendChild(b)});
+function openM(h){
+ let s=`<h3>${h.n} ${h.name} in ${h.loc}</h3><div class="badges">${h.badges.map(x=>`<span class="b${x.includes("EVENT")?" ev":""}">${x}</span>`).join("")}</div><ul>${h.det.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>`;
+ if(h.event)s+=`<div class="b ev">🎁 EVENT (오직 네이버 예약 쿠폰에서만)</div><ol>${h.event.map(d=>`<li>${d}</li>`).join("")}</ol>`;
+ s+=`<a class="go" href="${h.link}" target="_blank" rel="noopener">바로가기 📍</a><button class="x" id="cl">닫기</button>`;
+ $("sheet").innerHTML=s;$("modal").classList.remove("hide");$("cl").onclick=closeM}
+function closeM(){$("modal").classList.add("hide")}
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeM()});
+
+/* 투표 (결과 문구를 복사해서 단톡방에 공유) */
+NAMES.forEach(n=>{const o=document.createElement("option");o.value=o.textContent=n;$("who").appendChild(o)});
+const pick={1:null,2:null};
+function chips(k){const box=$("c"+k);box.innerHTML="";
+ H.forEach((h,i)=>{const c=document.createElement("button");c.className="chip"+(pick[k]===i?" on":"");c.textContent=h.short;
+  c.disabled=pick[k===1?2:1]===i;c.onclick=()=>{pick[k]=pick[k]===i?null:i;chips(1);chips(2)};box.appendChild(c)})}
+chips(1);chips(2);
+$("send").onclick=()=>{const w=$("who").value;
+ if(!w||pick[1]===null||pick[2]===null){$("warn").textContent="이름이랑 숙소 골라 ㅋㅋ 👀";return}
+ $("warn").textContent="";
+ $("result").textContent=`🗳️ ${w} 투표\n1순위: ${H[pick[1]].short}\n2순위: ${H[pick[2]].short}`;
+ $("form").classList.add("hide");$("done").classList.remove("hide")};
+$("redo").onclick=()=>{$("done").classList.add("hide");$("form").classList.remove("hide");$("copy").textContent="단톡방에 복사 📋"};
+$("copy").onclick=async()=>{const t=$("result").textContent;let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(e){
+  const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{ok=document.execCommand("copy")}catch(_){}a.remove()}
+ $("copy").textContent=ok?"복사됨! 단톡방에 붙여넣기 ㄱㄱ 📋":"길게 눌러서 직접 복사해줘 📋"};
+</script>
+</body>
+</html>
